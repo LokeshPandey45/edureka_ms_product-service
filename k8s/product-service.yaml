@@ -14,27 +14,27 @@ spec:
     spec:
       containers:
         - name: product-service
-          image: vishal101090/product-service:latest
+          image: Lokesh101090/product-service:latest
           imagePullPolicy: IfNotPresent
           env:
             - name: SERVER_PORT
-              value: "5003"
+              value: "6003"
             - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-              value: "http://discovery-service:5001/eureka/"
+              value: "http://discovery-service:6001/eureka/"
             - name: SPRING_DATA_MONGODB_URI
               value: "mongodb://mongodb-service:27017/product-db"
           ports:
-            - containerPort: 5003
+            - containerPort: 6003
           livenessProbe:
             httpGet:
               path: /actuator/health/liveness
-              port: 5003
+              port: 6003
             initialDelaySeconds: 60
             periodSeconds: 10
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
-              port: 5003
+              port: 6003
             initialDelaySeconds: 40
             periodSeconds: 10
 
@@ -50,8 +50,8 @@ spec:
   type: LoadBalancer
   ports:
     - protocol: TCP
-      port: 5003
-      targetPort: 5003
+      port: 6003
+      targetPort: 6003
 
 ---
 
